@@ -14,7 +14,7 @@ My first microcontroller PCB: a 12-key USB macropad built around the **STM32F103
 | **Connection** | USB-C (USB 2.0 full speed) |
 | **Firmware** | QMK (in progress) |
 | **Board** | 2-layer, 96 × 90 mm, 1.6 mm, lead-free HASL |
-| **Status** | 🟡 Rev A ordered, boards in transit |
+| **Status** | 🟡 Rev A ordered, testing in progress |
 
 ---
 
