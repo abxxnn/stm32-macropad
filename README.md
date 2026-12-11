@@ -118,15 +118,6 @@ Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Tool
 
 ---
 
-## What I learned
-
-This was my first PCB with a microcontroller. Some of the biggest lessons:
-
-- **A ground pin isn't grounded until copper connects it.** Each GND pad needs its own via down to the ground plane.
-- **Power rails must be one continuous piece.** Crossing a rail to the other layer means a via, a short run and another via.
-- **Pin 1 orientation is worth checking twice.** JLCPCB's placement preview caught a rotated SOT-23-6 before it was assembled.
-- **DRC warnings aren't all errors.** Some are expected (hot-swap socket hole spacing) and can be excluded on purpose.
-
 ## Credits
 
 - [Phil's Lab](https://www.youtube.com/@PhilsLab) for STM32 hardware design tutorials
@@ -135,4 +126,4 @@ This was my first PCB with a microcontroller. Some of the biggest lessons:
 
 ---
 
-Designed by **Abaan A. R.** · [github.com/abxxnn](https://github.com/abxxnn)
+Designed by **Abaan A. R.**
