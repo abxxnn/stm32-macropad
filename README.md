@@ -3,8 +3,8 @@
 My first microcontroller PCB: a 12-key USB macropad built around the **STM32F103C8T6**, designed from scratch in **KiCad 10** and assembled by **JLCPCB**.
 
 <p align="center">
-  <img src="images/render_front.png" width="48%" alt="Front">
-  <img src="images/render_back.png" width="48%" alt="Back">
+  <img src="images/render_front.png?v=2" width="48%" alt="Front">
+  <img src="images/render_back.png?v=2" width="48%" alt="Back">
 </p>
 
 | | |
