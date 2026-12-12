@@ -12,7 +12,7 @@ My first microcontroller PCB: a 12-key USB macropad built around the **STM32F103
 | **MCU** | STM32F103C8T6 (ARM Cortex-M3, 72 MHz, LQFP-48) |
 | **Keys** | 12 (3 columns × 4 rows), hot-swap MX sockets |
 | **Connection** | USB-C (USB 2.0 full speed) |
-| **Firmware** | QMK (in progress) |
+| **Firmware** | QMK (compiles, untested on hardware) |
 | **Board** | 2-layer, 96 × 90 mm, 1.6 mm, lead-free HASL |
 | **Status** | 🟡 Rev A ordered, testing in progress |
 
@@ -105,6 +105,19 @@ Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Tool
 
 ---
 
+## Firmware
+
+QMK keyboard definition in [`firmware/stm32_macropad`](firmware/stm32_macropad).
+**Status:** compiles, not yet tested on hardware.
+
+To build, copy the folder into `qmk_firmware/keyboards/`, then run:
+
+```
+qmk compile -kb stm32_macropad -km default
+```
+
+---
+
 ## Known issues (Rev A)
 
 - **Test point labels** print as TP1–TP5 instead of signal names. The names were on a non-printing layer. See the test point table above for the mapping.
@@ -115,7 +128,7 @@ Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Tool
 - [x] Design review and DRC
 - [x] Ordered from JLCPCB (2 assembled + 3 bare boards)
 - [ ] Power-up test and bootloader flash
-- [ ] QMK firmware
+- [x] QMK firmware (compiles; hardware test pending)
 - [ ] 3D-printed case and switch plate
 - [ ] Rev B: signal names on test points, small routing clean-ups
 
