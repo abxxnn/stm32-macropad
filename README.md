@@ -12,9 +12,9 @@ My first microcontroller PCB: a 12-key USB macropad built around the **STM32F103
 | **MCU** | STM32F103C8T6 (ARM Cortex-M3, 72 MHz, LQFP-48) |
 | **Keys** | 12 (3 columns × 4 rows), hot-swap MX sockets |
 | **Connection** | USB-C (USB 2.0 full speed) |
-| **Firmware** | QMK (compiles, untested on hardware) |
+| **Firmware** | QMK (working on hardware) |
 | **Board** | 2-layer, 96 × 90 mm, 1.6 mm, lead-free HASL |
-| **Status** | 🟡 Rev A ordered, testing in progress |
+| **Status** | 🟢 Rev A built and working |
 
 ---
 
@@ -67,6 +67,7 @@ Matrix diode direction: **COL2ROW**.
 | J1 | GCT USB4105 USB-C receptacle | C165948 |
 | D2–D10… | 1N4148W matrix diodes (SOD-123) | C81598 |
 | D1, D11 | Red LED (0603) | C2286 |
+| Y1 | **16 MHz** crystal (3225) | C13738 |
 
 **Hand-soldered after assembly:** Kailh hot-swap sockets (C41430893), 6×6 mm tactile buttons (C480287), 1×4 pin headers (C2905435).
 **Switches:** Kailh brown tactile (C49234237).
@@ -81,10 +82,15 @@ The STM32F103's built-in bootloader only speaks serial (USART1), not USB. So the
 1. Connect a CH340 USB-to-serial adapter to the **SERIAL** header: adapter TX → board RX, adapter RX → board TX, GND → GND.
 2. Plug the macropad into USB-C to power it.
 3. Hold **BOOT**, tap **RESET**, then release **BOOT**.
-4. In STM32CubeProgrammer, choose UART at 115200 baud with even parity, and flash the stm32duino bootloader.
+4. Flash the bootloader with [stm32flash](https://sourceforge.net/projects/stm32flash/files/) (or STM32CubeProgrammer, UART, 115200 baud, even parity):
+   ```
+   stm32flash -o COM3
+   stm32flash -w generic_boot20_pc13_16MHz.bin -v COM3
+   ```
+   The bootloader is [`firmware/bootloader/generic_boot20_pc13_16MHz.bin`](firmware/bootloader), built for the board's 16 MHz crystal. Redo the BOOT/RESET step before each command.
 
 **2. From then on: flash over USB-C**
-Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Toolbox. No adapter needed.
+Open QMK Toolbox (the first time, run it as administrator and use **Tools → Install Drivers**), load the firmware `.bin`, tick **Auto-Flash**, and press **RESET**. No adapter needed. Unplug and replug the board after flashing.
 
 ---
 
@@ -95,6 +101,9 @@ Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Tool
 ├── STM32 learning.kicad_sch    Schematic
 ├── STM32 learning.kicad_pcb    PCB layout
 ├── USB_C_Receptacle_…step      3D model for the USB-C connector
+├── firmware/
+│   ├── stm32_macropad/         QMK keyboard definition
+│   └── bootloader/             stm32duino bootloader built for a 16 MHz crystal
 └── production/
     ├── STM32_learning.zip      Gerbers + drill files
     ├── bom.csv                 Bill of materials (JLCPCB format)
@@ -108,7 +117,9 @@ Build the QMK firmware with `BOOTLOADER = stm32duino` and flash it with QMK Tool
 ## Firmware
 
 QMK keyboard definition in [`firmware/stm32_macropad`](firmware/stm32_macropad).
-**Status:** compiles, not yet tested on hardware.
+**Status:** tested on hardware. Types, and the NUM LED follows Num Lock.
+
+`mcuconf.h` and `board.h` set the clock for this board's **16 MHz** crystal: it's divided by 2 before the PLL, so the chip still runs at 72 MHz and USB gets 48 MHz.
 
 To build, copy the folder into `qmk_firmware/keyboards/`, then run:
 
@@ -127,8 +138,8 @@ qmk compile -kb stm32_macropad -km default
 - [x] Schematic and PCB design
 - [x] Design review and DRC
 - [x] Ordered from JLCPCB (2 assembled + 3 bare boards)
-- [ ] Power-up test and bootloader flash
-- [x] QMK firmware (compiles; hardware test pending)
+- [x] Power-up test and bootloader flash
+- [x] QMK firmware, working on hardware
 - [ ] 3D-printed case and switch plate
 - [ ] Rev B: signal names on test points, small routing clean-ups
 
