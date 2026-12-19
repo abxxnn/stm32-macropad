@@ -76,21 +76,15 @@ Matrix diode direction: **COL2ROW**.
 
 ## Programming
 
-The STM32F103's built-in bootloader only speaks serial (USART1), not USB. So the first flash happens once over serial, and every flash after that goes over USB-C.
+The STM32F103 has no built-in USB bootloader, so programming works in two stages:
 
-**1. One-time setup: flash a USB bootloader**
-1. Connect a CH340 USB-to-serial adapter to the **SERIAL** header: adapter TX → board RX, adapter RX → board TX, GND → GND.
-2. Plug the macropad into USB-C to power it.
-3. Hold **BOOT**, tap **RESET**, then release **BOOT**.
-4. Flash the bootloader with [stm32flash](https://sourceforge.net/projects/stm32flash/files/) (or STM32CubeProgrammer, UART, 115200 baud, even parity):
-   ```
-   stm32flash -o COM3
-   stm32flash -w generic_boot20_pc13_16MHz.bin -v COM3
-   ```
-   The bootloader is [`firmware/bootloader/generic_boot20_pc13_16MHz.bin`](firmware/bootloader), built for the board's 16 MHz crystal. Redo the BOOT/RESET step before each command.
+1. **One-time serial flash:** a [stm32duino](https://github.com/rogerclarkmelbourne/STM32duino-bootloader)
+   USB bootloader, built for the board's 16 MHz crystal, is flashed over USART1
+   (the SERIAL header) with a CH340 USB-to-serial adapter.
+2. **USB from then on:** QMK firmware is flashed over USB-C through that bootloader (DFU),
+   with no adapter needed.
 
-**2. From then on: flash over USB-C**
-Open QMK Toolbox (the first time, run it as administrator and use **Tools → Install Drivers**), load the firmware `.bin`, tick **Auto-Flash**, and press **RESET**. No adapter needed. Unplug and replug the board after flashing.
+The bootloader binary is in [`firmware/bootloader`](firmware/bootloader).
 
 ---
 
