@@ -110,16 +110,24 @@ The bootloader binary is in [`firmware/bootloader`](firmware/bootloader).
 
 ## Firmware
 
-QMK keyboard definition in [`firmware/stm32_macropad`](firmware/stm32_macropad).
-**Status:** tested on hardware. Types, and the NUM LED follows Num Lock.
+Runs [QMK](https://qmk.fm). The keyboard definition is in [`firmware/stm32_macropad`](firmware/stm32_macropad):
 
-`mcuconf.h` and `board.h` set the clock for this board's **16 MHz** crystal: it's divided by 2 before the PLL, so the chip still runs at 72 MHz and USB gets 48 MHz.
+- **`keyboard.json`:** the hardware description (STM32F103 with the stm32duino bootloader,
+  3×4 COL2ROW matrix, NUM LED on PB15)
+- **`keymaps/default/keymap.c`:** the default numpad layout
+- **`mcuconf.h` / `board.h`:** clock setup for the 16 MHz crystal, divided by 2 into the PLL
+  for a 72 MHz core and 48 MHz USB
 
-To build, copy the folder into `qmk_firmware/keyboards/`, then run:
+Default layout:
 
 ```
-qmk compile -kb stm32_macropad -km default
+ 7   8   9
+ 4   5   6
+ 1   2   3
+NUM  0  ENT
 ```
+
+**Status:** tested on hardware. Typing and the Num Lock LED both work.
 
 ---
 
